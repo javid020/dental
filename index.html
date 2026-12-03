@@ -7,132 +7,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a clear, calm guide for a CEO on a phone
-   IDEA a transit line: seven coloured stages, each step a station you ride through
-   PICTURE the route strip and one large station card per step; the Map tab is the whole line drawn vertically
-   COLOUR white ground, near-black ink, the seven stage colours from the original diagram as working colours
+/* VOICE work: a clear, calm process map for a CEO on a phone
+   IDEA a transit line: seven coloured stages, each step a station on one route
+   PICTURE the whole line drawn vertically; tapping a station opens its details in place
+   COLOUR white ground, near-black ink, the seven stage colours from the original diagram
    TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
-   LAYOUT phone: header, tabs, card, thumb-reach nav bar; laptop: same column centred at 760px */
+   LAYOUT one centred column (max 760px); sticky stage chips for jumping on a phone */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#16181d,#eceae6);--mute:light-dark(#5d6169,#a3a6ad);--line:light-dark(#e3e1dc,#2c2e33);--panel:light-dark(#f6f5f2,#1b1c20);--chip:light-dark(#ecebe7,#26282d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,summary:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
-.app{height:100%;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
-.top{padding:14px 16px 0;padding-top:max(14px,env(safe-area-inset-top,0px))}
-.top h1{font-size:clamp(22px,5.4vw,30px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
-.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.tabs{display:flex;gap:4px;margin:12px 16px 0;padding:4px;background:var(--chip);border-radius:12px}
-.tabs button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;font-weight:600;font-size:15px;color:var(--mute)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-main{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.view{padding:14px 16px 24px}
-.view[hidden]{display:none}
-.strip{display:flex;gap:3px;height:34px}
-.strip button{border:0;border-radius:6px;padding:0;background:color-mix(in srgb,var(--c) 18%,var(--bg));color:var(--ct);font-weight:700;font-size:13px;position:relative}
-.strip button.done{background:color-mix(in srgb,var(--c) 45%,var(--bg))}
-.strip button.on{background:var(--c);color:#fff}
-.strip button.on::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--c);border-bottom:0}
-.stgline{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 10px;font-size:14px}
-.stgline b{color:var(--ct);font-size:15px}
-.stgline span{color:var(--mute);white-space:nowrap}
-.card{border-radius:18px;background:var(--panel);overflow:hidden;border:1px solid var(--line)}
-.card.anim{animation:in .22s ease-out}
-@keyframes in{from{opacity:.3;transform:translateX(var(--dx,14px))}to{opacity:1;transform:none}}
-.cardtop{background:var(--c);color:#fff;padding:14px 18px 16px}
-.kind{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;opacity:.95}
-.kind svg{flex:none}
-.code{margin-left:auto;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.2);padding:2px 9px;border-radius:20px;font-size:13px}
-.cardtop h2{margin:10px 0 0;font-size:clamp(24px,6.6vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
-.cond{display:inline-block;margin-top:10px;background:rgba(0,0,0,.22);padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600}
-.body{padding:6px 18px 18px}
-.row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
-.row:last-child{border-bottom:0}
-.row svg{margin-top:2px;color:var(--ct)}
-.lab{font-size:13px;color:var(--mute);display:block}
-.val{font-weight:600;font-size:16px}
-.sys{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 8px;margin-right:6px;font-weight:700;font-size:14px}
-.sec{font-size:13px;color:var(--mute);margin:16px 0 8px;font-weight:600}
-.go{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.go:hover{border-color:var(--c)}
-.go .gl{flex:none;font-weight:800;font-size:14px;color:#fff;background:var(--c);border-radius:8px;padding:4px 10px;max-width:46%;white-space:normal;line-height:1.2}
-.go .gt{flex:1;font-size:15px;line-height:1.3}
-.go .gt small{display:block;color:var(--mute);font-size:13px}
-.go .ar{flex:none;color:var(--mute);font-size:20px}
-.from{display:flex;flex-wrap:wrap;gap:6px}
-.from button{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;font-size:13px;min-height:36px}
-.endnote{margin:14px 0 4px;font-size:15px;color:var(--mute)}
-.nav{display:flex;align-items:center;gap:10px;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
-.nav[hidden]{display:none}
-.nav button{min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;padding:0 18px}
-.nav .prev{background:var(--chip)}
-.nav .next{flex:1;background:var(--ink);color:var(--bg)}
-.nav button:disabled{opacity:.35;cursor:default}
-.nav .cnt{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap;min-width:58px;text-align:center}
-.hint{text-align:center;color:var(--mute);font-size:13px;margin-top:12px}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2em,1fr));gap:8px;margin-bottom:18px}
-.sum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.sum b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+button:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.top{padding:20px 0 18px;padding-top:max(16px,env(safe-area-inset-top,0px))}
+.top h1{font-size:clamp(24px,6vw,34px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.jump{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;margin:8px -16px 6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;border:0;border-radius:20px;background:var(--c);color:#fff;font-weight:700;font-size:14px;min-height:40px;padding:0 14px;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 14px}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px}
+.sum b{display:block;font-size:clamp(20px,5.5vw,26px);line-height:1.1;font-weight:800}
 .sum span{font-size:13px;color:var(--mute)}
-.stage{margin-bottom:18px}
-.sh{background:var(--c);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;width:100%;border:0;text-align:left}
-.sh .n{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.stage{margin-bottom:22px}
+.sh{display:flex;gap:12px;align-items:center;padding:4px 0 6px}
+.sh .n{flex:none;width:30px;height:30px;margin-left:1px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .sh b{display:block;font-size:17px;line-height:1.2}
-.sh small{font-size:13px;opacity:.9}
-.line{margin:0 0 0 30px;border-left:4px solid var(--c);padding:6px 0}
-.st{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 8px 9px 0;margin-left:-13px;min-height:44px;border-radius:10px}
-.st:hover{background:var(--panel)}
-.st.cur{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.sh small{font-size:13px;color:var(--mute)}
+.line{margin:0 0 0 15px;border-left:2px solid var(--c);padding:4px 0 4px 15px}
+.stn{scroll-margin-top:16px;border-radius:10px;margin-left:-13px}
+.stn.open{background:var(--panel)}
+.stn.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%{background:color-mix(in srgb,var(--c) 35%,var(--bg))}100%{background:transparent}}
+.st{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 8px 9px 0;min-height:44px;border-radius:10px}
+
+.stn.alt .st{padding-left:22px}
 .dot{flex:none;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
-.dot i{display:block;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.dot i{display:block;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
 .dot i.x{border-radius:2px;transform:rotate(45deg);width:13px;height:13px;background:var(--c)}
 .dot i.e{border-width:5px;width:18px;height:18px}
 .dot i.s{background:var(--c)}
-.st .tx{flex:1;font-size:15px;line-height:1.35}
-.st .tx small{display:block;color:var(--mute);font-size:13px}
-.st .cd{flex:none;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
-.st.alt{padding-left:22px}
-.st.alt .tx::before{content:attr(data-c);display:block;font-size:12px;font-weight:700;color:var(--ct)}
+.tx{flex:1;font-size:15px;line-height:1.35}
+.tx small{display:block;color:var(--mute);font-size:13px}
+.tx[data-c]::before{content:attr(data-c);display:block;font-size:12px;font-weight:700;color:var(--ct)}
+.cd{flex:none;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.det{display:none;padding:0 12px 12px 34px;font-size:14px}
+.stn.alt .det{padding-left:56px}
+.stn.open .det{display:block}
+.det dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.det dt{color:var(--mute)}
+.det dd{margin:0;font-weight:600}
+.sys{display:inline-block;background:var(--chip);border-radius:6px;padding:0 7px;margin-right:4px;font-weight:700}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lk button{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;font-size:13px;min-height:36px;text-align:left}
+.lk button b{color:var(--ct)}
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
-.role{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--panel)}
-.role summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;cursor:pointer}
-.role summary::-webkit-details-marker{display:none}
-.role summary b{flex:1;font-size:16px;line-height:1.25}
-.role summary b small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.pips{display:flex;gap:3px;flex:none}
-.pips i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.role .ct{flex:none;font-weight:800;font-size:18px;min-width:26px;text-align:right}
-.role .lst{padding:0 10px 10px}
-.role .lst button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:6px;min-height:44px;font-size:15px;line-height:1.3;align-items:flex-start}
-.role .lst button span:first-child{flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:2px 7px;margin-top:1px}
-@media (prefers-reduced-motion:reduce){.card.anim{animation:none}}
-@media (min-width:700px){.view{padding:18px 20px 28px}.top{padding:20px 20px 0}.tabs{margin:14px 20px 0}}
+@media (prefers-reduced-motion:reduce){.stn.flash{animation:none}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="wrap">
   <header class="top">
     <h1>Prime Cotton: raw cotton to farmer payment</h1>
-    <p>AS-IS end-to-end process, step by step</p>
+    <p>AS-IS process. Tap a step for details.</p>
   </header>
-  <div class="tabs" role="tablist">
-    <button role="tab" id="tab-walk" aria-selected="true" data-v="walk">Step by step</button>
-    <button role="tab" id="tab-map" aria-selected="false" data-v="map">Full map</button>
-    <button role="tab" id="tab-roles" aria-selected="false" data-v="roles">Roles</button>
-  </div>
-  <main id="main">
-    <section class="view" id="walk"></section>
-    <section class="view" id="map" hidden></section>
-    <section class="view" id="roles" hidden></section>
-  </main>
-  <nav class="nav" id="nav">
-    <button class="prev" id="prev" aria-label="Previous step">‹ Back</button>
-    <span class="cnt" id="cnt"></span>
-    <button class="next" id="next">Next step ›</button>
-  </nav>
+  <div id="map"></div>
+  <p class="note">Variant B, compiled from L2 diagrams COR 04.01–04.06, COR 06.01–06.04 and COR 05.04–05.06. The L2 sources are skeleton models and are still to be validated with process owners. RTI is the intake system; 1C is the accounting system.</p>
 </div>
 <script>
 {
@@ -199,112 +144,48 @@ const D=[
  {id:'7.12',k:'task',l:'treas',t:'Execute payment',m:[['out','Payment order','bank']]},
  {id:'7.13',k:'end',l:'treas',t:'Farmer paid'}
 ];
+
 const IX={};D.forEach((d,i)=>{d.st=parseInt(d.id);IX[d.id]=i});
 D.forEach((d,i)=>{d.next=d.k==='end'?[]:d.br?d.br.map(b=>b[1]):d.nx?d.nx:(D[i+1]?[D[i+1].id]:[]);d.prev=[]});
 D.forEach(d=>d.next.forEach(n=>D[IX[n]].prev.push(d.id)));
-const KIND={start:'Start',task:'Task',xor:'Decision',and:'Parallel split',end:'Outcome'};
-const kindLabel=d=>d.tag==='manual'?'Manual task':d.tag==='user'?'Approval / sign-off':d.k==='task'&&d.m&&d.m.some(x=>x[0]==='out')?'Task · sends a document':KIND[d.k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const sv=(c,p)=>`<svg width="${p||20}" height="${p||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c}</svg>`;
-const IC={
- person:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
- sys:sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
- out:sv('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15h6M13 12l3 3-3 3"/>'),
- in:sv('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M15 15H9M11 12l-3 3 3 3"/>'),
- info:sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
- xor:sv('<path d="M12 2l10 10-10 10L2 12z"/><path d="M9 9l6 6M15 9l-6 6"/>',18),
- and:sv('<path d="M12 2l10 10-10 10L2 12z"/><path d="M12 7v10M7 12h10"/>',18),
- start:sv('<circle cx="12" cy="12" r="9"/>',18),
- end:sv('<circle cx="12" cy="12" r="9" stroke-width="4"/>',18),
- task:sv('<rect x="3" y="5" width="18" height="14" rx="4"/>',18)
-};
 const cv=st=>`--c:${S[st-1].c};--ct:light-dark(${S[st-1].c},color-mix(in srgb,${S[st-1].c} 50%,white))`;
-const counts=S.map((_,i)=>D.filter(d=>d.st===i+1).length);
-let cur=0,view='walk',dir=1;
-try{const v=localStorage.getItem('pc-step');if(v&&IX[v]!=null)cur=IX[v]}catch(e){}
-const $=id=>document.getElementById(id);
+const sid=id=>'s'+id.replace('.','-');
+const KIND={start:'Start',task:'Task',xor:'Decision',and:'Parallel split',end:'Outcome'};
+const kind=d=>d.tag==='manual'?'Manual task':d.tag==='user'?'Approval / sign-off':KIND[d.k];
+const n=k=>D.filter(d=>d.k===k).length;
 
-function walk(){
- const d=D[cur],s=S[d.st-1];
- const strip=S.map((x,i)=>`<button style="flex:${counts[i]};${cv(i+1)}" class="${i+1<d.st?'done':i+1===d.st?'on':''}" data-j="${D.find(z=>z.st===i+1).id}" aria-label="Jump to stage ${i+1}: ${esc(x.name)}">${i+1}</button>`).join('');
- const rows=[];
- rows.push(`<div class="row">${IC.person}<div><span class="lab">${EXT[d.l]?'Party':'Who does it'}</span><span class="val">${esc(L[d.l])}</span></div></div>`);
- if(d.sys)rows.push(`<div class="row">${IC.sys}<div><span class="lab">System</span>${d.sys.map(x=>`<span class="sys">${x}</span>`).join('')}<span class="val" style="font-weight:400;font-size:14px">${d.sys.includes('RTI')?'intake system':'accounting system'}</span></div></div>`);
- (d.m||[]).forEach(([io,doc,p])=>rows.push(`<div class="row">${IC[io]}<div><span class="lab">${io==='out'?'Sends to '+L[p]:'Receives from '+L[p]}</span><span class="val">${esc(doc)}</span></div></div>`));
- if(d.note)rows.push(`<div class="row">${IC.info}<div><span class="lab">Note</span><span class="val" style="font-weight:400">${esc(d.note)}</span></div></div>`);
- let flow='';
- if(d.br){flow=`<div class="sec">${d.k==='xor'?'Choose a path':'Both flows run in parallel'}</div>`+d.br.map(([lb,to])=>{const t=D[IX[to]];return `<button class="go" data-j="${to}" style="${cv(t.st)}"><span class="gl">${esc(lb)}</span><span class="gt">${esc(t.t)}<small>Step ${t.id} · ${esc(S[t.st-1].name)}</small></span><span class="ar">›</span></button>`}).join('')}
- else if(d.next.length){flow=`<div class="sec">Then</div>`+d.next.map(to=>{const t=D[IX[to]];return `<button class="go" data-j="${to}" style="${cv(t.st)}"><span class="gt">${esc(t.t)}<small>Step ${t.id} · ${esc(L[t.l])}</small></span><span class="ar">›</span></button>`}).join('')}
- else flow=`<p class="endnote">This path ends here.${cur<D.length-1?' Tap Next to continue with the next part of the process.':' This is the last step of the process.'}</p>`;
- const from=d.prev.length?`<div class="sec">Comes from</div><div class="from">${d.prev.map(p=>`<button data-j="${p}">${p} · ${esc(D[IX[p]].t.length>34?D[IX[p]].t.slice(0,32)+'…':D[IX[p]].t)}</button>`).join('')}</div>`:'';
- $('walk').innerHTML=`<div class="strip">${strip}</div>
- <div class="stgline" style="${cv(d.st)}"><b>${d.st} · ${esc(s.name)} – ${esc(s.sub)}</b><span>stage ${d.st} of 7</span></div>
- <article class="card anim" style="${cv(d.st)};--dx:${dir*14}px">
-  <div class="cardtop"><div class="kind">${IC[d.k==='task'?'task':d.k]}${esc(kindLabel(d))}<span class="code">${d.id}</span></div>
-  <h2>${esc(d.t)}</h2>${d.cond?`<span class="cond">${esc(d.cond)}</span>`:''}</div>
-  <div class="body">${rows.join('')}${flow}${from}</div>
- </article>
- <p class="hint">Swipe left or right to move between steps</p>`;
- $('prev').disabled=cur===0;$('next').disabled=cur===D.length-1;
- $('cnt').textContent=`${cur+1} / ${D.length}`;
- try{localStorage.setItem('pc-step',d.id)}catch(e){}
+
+let h='';
+h+=S.map((s,i)=>{const st=i+1;const items=D.filter(d=>d.st===st);
+ return `<section class="stage" id="stage-${st}" style="${cv(st)}"><div class="sh"><span class="n">${st}</span><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span></div><div class="line">${items.map(d=>{
+  const shape=d.k==='xor'||d.k==='and'?'x':d.k==='end'?'e':d.k==='start'?'s':'';
+  const meta=d.k==='xor'?d.br.map(b=>b[0]).join(' / '):d.k==='and'?d.br.map(b=>b[0]).join(' + '):L[d.l];
+  const rows=[['Type',esc(kind(d))],['Who',esc(L[d.l])]];
+  if(d.sys)rows.push(['System',d.sys.map(x=>`<span class="sys">${x}</span>`).join('')+(d.sys.includes('RTI')?'intake system':'accounting system')]);
+  (d.m||[]).forEach(([io,doc,p])=>rows.push([io==='out'?'Sends to '+esc(L[p]):'Receives from '+esc(L[p]),esc(doc)]));
+  if(d.note)rows.push(['Note',esc(d.note)]);
+  const links=d.br?d.br.map(([lb,to])=>`<button data-go="${to}" style="${cv(D[IX[to]].st)}"><b>${esc(lb)}</b> → ${to} ${esc(D[IX[to]].t)}</button>`):d.next.map(to=>`<button data-go="${to}" style="${cv(D[IX[to]].st)}"><b>Then</b> → ${to} ${esc(D[IX[to]].t)}</button>`);
+  const back=d.prev.filter(p=>!(IX[p]===IX[d.id]-1&&!D[IX[p]].br)).map(p=>`<button data-go="${p}" style="${cv(D[IX[p]].st)}"><b>From</b> ← ${p} ${esc(D[IX[p]].t)}</button>`);
+  const lk=links.concat(back);
+  return `<div class="stn${d.cond?' alt':''}" id="${sid(d.id)}"><button class="st" aria-expanded="false"><span class="dot"><i class="${shape}"></i></span><span class="tx"${d.cond?` data-c="${esc(d.cond)}"`:''}>${esc(d.t)}<small>${esc(meta)}</small></span><span class="cd">${d.id}</span></button><div class="det"><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${lk.length?`<div class="lk">${lk.join('')}</div>`:`<div class="lk" style="color:var(--mute)">This path ends here.</div>`}</div></div>`}).join('')}</div></section>`}).join('');
+document.getElementById('map').innerHTML=h;
+
+function setHash(x){try{history.replaceState(null,'','#'+x)}catch(e){}}
+function openStn(el,on){el.classList.toggle('open',on);el.querySelector('.st').setAttribute('aria-expanded',on)}
+function goTo(id){
+ const el=document.getElementById(sid(id));if(!el)return;
+ openStn(el,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setHash(sid(id));
 }
-
-function map(){
- const n=k=>D.filter(d=>d.k===k).length;
- const tasks=D.filter(d=>d.k==='task').length;
- let h=`<div class="sum"><div><b>7</b><span>stages</span></div><div><b>${tasks}</b><span>tasks</span></div><div><b>${n('xor')}</b><span>decisions</span></div><div><b>${Object.keys(L).length}</b><span>parties & roles</span></div><div><b>${n('end')}</b><span>outcomes</span></div></div>`;
- h+=S.map((s,i)=>{const st=i+1;const items=D.filter(d=>d.st===st);
-  return `<div class="stage" style="${cv(st)}"><button class="sh" data-j="${items[0].id}"><span class="n">${st}</span><span><b>${esc(s.name)}</b><small>${esc(s.sub)} · ${items.length} steps</small></span></button><div class="line">${items.map(d=>{
-   const shape=d.k==='xor'||d.k==='and'?'x':d.k==='end'?'e':d.k==='start'?'s':'';
-   const meta=d.k==='xor'?d.br.map(b=>b[0]).join(' / '):d.k==='and'?d.br.map(b=>b[0]).join(' + '):L[d.l];
-   return `<button class="st${d.cond?' alt':''}${D[cur]===d?' cur':''}" data-j="${d.id}"><span class="dot"><i class="${shape}"></i></span><span class="tx" ${d.cond?`data-c="${esc(d.cond)}"`:''}>${esc(d.t)}<small>${esc(meta)}</small></span><span class="cd">${d.id}</span></button>`}).join('')}</div></div>`}).join('');
- h+=`<p class="note">Variant B, compiled from L2 diagrams COR 04.01–04.06, COR 06.01–06.04 and COR 05.04–05.06. The L2 sources are skeleton models and are still to be validated with process owners. RTI is the intake system; 1C is the accounting system.</p>`;
- $('map').innerHTML=h;
-}
-
-function roles(){
- $('roles').innerHTML=`<p style="margin:0 0 12px;color:var(--mute);font-size:15px">Tap a role to see its steps, then tap a step to open it.</p>`+Object.keys(L).map(k=>{
-  const own=D.filter(d=>d.l===k);
-  const ext=EXT[k]?D.filter(d=>(d.m||[]).some(m=>m[2]===k)):[];
-  const list=EXT[k]?ext:own;
-  const stages=[...new Set(list.map(d=>d.st))];
-  const sub=EXT[k]?'External party · document hand-offs':`${stages.length} stage${stages.length>1?'s':''}`;
-  return `<details class="role"><summary><span class="pips">${stages.map(s=>`<i style="${cv(s)}"></i>`).join('')}</span><b>${esc(L[k])}<small>${sub}</small></b><span class="ct">${list.length}</span></summary><div class="lst">${list.map(d=>{const m=(d.m||[]).find(x=>x[2]===k);const tx=EXT[k]&&m?(m[0]==='out'?'Receives: ':'Hands over: ')+m[1]+' (at “'+d.t+'”)':d.t;return `<button data-j="${d.id}" style="${cv(d.st)}"><span>${d.id}</span><span>${esc(tx)}</span></button>`}).join('')}</div></details>`}).join('');
-}
-
-function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
-function show(v){
- view=v;
- ['walk','map','roles'].forEach(x=>{$(x).hidden=x!==v;$('tab-'+x).setAttribute('aria-selected',x===v)});
- $('nav').hidden=v!=='walk';
- if(v==='walk')walk();else if(v==='map')map();else roles();
- $('main').scrollTop=0;
- setHash(v==='walk'?'s'+D[cur].id.replace('.','-'):v);
- if(v==='map'){const c=document.querySelector('.st.cur');if(c)c.scrollIntoView({block:'center'})}
-}
-function go(i){if(i<0||i>=D.length)return;dir=i>=cur?1:-1;cur=i;show('walk')}
-
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-j]');if(t){go(IX[t.dataset.j]);return}
- const v=e.target.closest('[data-v]');if(v)show(v.dataset.v);
+ const g=e.target.closest('[data-go]');if(g){goTo(g.dataset.go);return}
+ const j=e.target.closest('[data-stage]');if(j){document.getElementById('stage-'+j.dataset.stage).scrollIntoView({behavior:'smooth',block:'start'});setHash('stage-'+j.dataset.stage);return}
+ const b=e.target.closest('.st');if(b){const el=b.parentElement;const on=!el.classList.contains('open');openStn(el,on);if(on)setHash(el.id)}
 });
-$('prev').onclick=()=>go(cur-1);
-$('next').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(view!=='walk')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-let sx=0,sy=0;
-$('walk').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-$('walk').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
-
-function route(){
- const h=(location.hash||'').slice(1);
- if(h==='map'||h==='roles'){show(h);return}
- const m=h.match(/^s(\d+)-(\d+)$/);
- if(m&&IX[m[1]+'.'+m[2]]!=null)cur=IX[m[1]+'.'+m[2]];
- show('walk');
-}
-window.addEventListener('hashchange',route);
-route();
+const h0=(location.hash||'').slice(1);
+const m0=h0.match(/^s(\d+)-(\d+)$/);
+if(m0)goTo(m0[1]+'.'+m0[2]);else if(/^stage-[1-7]$/.test(h0))document.getElementById(h0).scrollIntoView();
 }
 </script>
 </body>
